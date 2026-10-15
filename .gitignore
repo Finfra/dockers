@@ -84,3 +84,6 @@ Issue_map.htm
 
 # for vllm_qwen38 (기동 로그)
 vllm_qwen38/logs/
+
+# prj3#Issue1096 — 업무 접수대장은 제품 git 이력 밖 (request-rules)
+/Request.md
