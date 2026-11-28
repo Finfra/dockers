@@ -10,7 +10,7 @@ _doc_base
 
 # for Mac
 .DS_Store
-Icon
+Icon?
 ._*
 .Trash-0
 
