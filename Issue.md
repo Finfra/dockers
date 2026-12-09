@@ -5,7 +5,7 @@ date: 2026-06-26
 ---
 
 # Issue Management
-* Issue HWM: 20
+* Issue HWM: 21
 * 설계·해결 기록: `_doc_arch/known-issues-resolution.md` (구 Issue.md, 2024-08 8/8 해결 완료)
 * Checkpoints:
     - {git-hash} {date}
@@ -27,6 +27,10 @@ date: 2026-06-26
 # 📕 중요
 
 # 📙 일반
+
+## Issue21: L1 아이덴티티 기재 — prj6 판정 초안 반영(D1~D6 확정) (등록: 2026-12-09, 출처: prj6#Req17 · 사용자 승인 2026-12-09)
+* 목적: CLAUDE.md frontmatter 에 L1 아이덴티티가 없다(2026-12-07 `fpm-identity-collect --json` 실측 미기재 29/58). prj6 가 근거 판독 초안을 만들었고 2026-12-09 사용자가 권고안(D1~D6)을 확정·기재 위임했다
+* 구현 명세: ① 초안 `~/_git/___oracle/_doc_work/report/2026.12.07_l1-identity-drafts_report.md` «## prj71 …» 절의 yaml 을 CLAUDE.md frontmatter 에 L1 블록(주석 머리 포함, 스키마 `~/_git/___oracle/_doc_arch/project-identity-scheme.md`)으로 기재 — 첫 줄이 `#` 제목이면 frontmatter 를 새로 만든다 · ② 같은 문서 «확정» 표(D1~D6)가 초안보다 우선한다 · ③ 이 prj 에 적용할 값: D4 — `goal_parent: Infra` 유지 · 나머지 초안 그대로(공개 repo — 내부 판단 문구 배제) · ④ outcome 이 `(비움)` 이면 비운 채 둔다 — 사람 칸이라 추정 금지 · 초안 «사람 질문» 도 답하지 않은 채로 둔다 · ⑤ 초안 «특이» 에 적힌 낡은 본문은 같은 커밋에서 고친다 · ⑥ 검증: `~/_git/___pm/sh/fpm-identity-collect --json` 에서 이 prj 값이 위대로 나온다 · 완료 회신 prj6#Req17
 
 # 📗 선택
 
