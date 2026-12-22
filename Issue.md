@@ -28,16 +28,17 @@ date: 2026-06-26
 
 # 📙 일반
 
-## Issue22: Splunk Enterprise compose 폴더 추가 (등록: 2026-12-22, 출처: 사용자 요청 2026-12-22)
-* 목적: Splunk Enterprise 를 로컬에서 바로 띄워 쓸 수 있는 compose 예제 폴더가 없다
-* 상세: 공식 이미지 `splunk/splunk` 는 amd64 전용(2026-12-22 Docker Hub 실측) — Apple Silicon 에선 `platform: linux/amd64` 에뮬레이션. 호스트 8000 은 nginx 가 점유 → Web UI 는 8001
-* 구현 명세: ① `splunk/` 에 docker-compose 패턴(`docker-compose.yml`·`start.sh`·`clear.sh`·`.env.sample`·`README.md`) — 이미지 태그 고정 · ② `start.sh` 가 `.env` 없으면 관리자 비밀번호·HEC 토큰을 생성 · ③ 데이터는 named volume(`/opt/splunk/etc`·`/opt/splunk/var`) · ④ 루트 README·CLAUDE.md 카탈로그 등재 · ⑤ 검증: 재생목록 #1~#4 통과 + `./start.sh` 기동 후 Web 200·HEC 이벤트 전송·검색 확인
-
 # 📗 선택
 
 # ✅ 완료
 
 > 상세 해결 내역은 `_doc_arch/known-issues-resolution.md` 참조.
+
+## Issue22: Splunk Enterprise compose 폴더 추가 (등록: 2026-12-22, 출처: 사용자 요청 2026-12-22) (해결: 2026-12-22, commit: 90b2f17) ✅
+* 목적: Splunk Enterprise 를 로컬에서 바로 띄워 쓸 수 있는 compose 예제 폴더가 없다
+* 상세: 공식 이미지 `splunk/splunk` 는 amd64 전용(2026-12-22 Docker Hub 실측) — Apple Silicon 에선 `platform: linux/amd64` 에뮬레이션. 호스트 8000 은 nginx 가 점유 → Web UI 는 8001
+* 구현 명세: ① `splunk/` 에 docker-compose 패턴(`docker-compose.yml`·`start.sh`·`clear.sh`·`.env.sample`·`README.md`) — 이미지 태그 고정 · ② `start.sh` 가 `.env` 없으면 관리자 비밀번호·HEC 토큰을 생성 · ③ 데이터는 named volume(`/opt/splunk/etc`·`/opt/splunk/var`) · ④ 루트 README·CLAUDE.md 카탈로그 등재 · ⑤ 검증: 재생목록 #1~#4 통과 + `./start.sh` 기동 후 Web 200·HEC 이벤트 전송·검색 확인
+* 결과: `splunk/` 추가 — Web 200 · HEC `{"text":"Success"}` · REST 검색 적중(jm4 arm64 Rosetta) · 재생목록 #1·#3·#4 splunk ok, #2 는 기존 `lms_cc_all` config 실패로 조기 중단(splunk 포트는 수동 대조로 무충돌) · 기존 실패 `lms_cc_all`·`lms-cc`·`ollama-claude` 는 범위 밖
 
 ## Issue21: L1 아이덴티티 기재 — prj6 판정 초안 반영(D1~D6 확정) (등록: 2026-12-09, 출처: prj6#Req17 · 사용자 승인 2026-12-09) (해결: 2026-12-10, commit: 없음 — CLAUDE.md 미추적) ✅
 * 목적: CLAUDE.md frontmatter 에 L1 아이덴티티가 없다(2026-12-07 `fpm-identity-collect --json` 실측 미기재 29/58). prj6 가 근거 판독 초안을 만들었고 2026-12-09 사용자가 권고안(D1~D6)을 확정·기재 위임했다
