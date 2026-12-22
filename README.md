@@ -50,6 +50,11 @@
 | [jdk17](./jdk17)                         | JDK 17 개발 환경               |
 | [springBoot_gradle](./springBoot_gradle) | Spring Boot + Gradle 개발 환경 |
 
+### 3.3. 로그·모니터링
+| 이름               | 설명                                                        |
+| ------------------ | ----------------------------------------------------------- |
+| [splunk](./splunk) | Splunk Enterprise 단일 인스턴스 (Web 8001 · HEC 8088 · 9997) |
+
 ## 4. 데이터 사이언스 & AI
 ### 4.1. DeepLearning
 | 이름                                                         | 설명                          |

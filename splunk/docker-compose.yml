@@ -1,0 +1,39 @@
+# Splunk Enterprise 단일 인스턴스 (평가판·학습용)
+# 공식 이미지는 linux/amd64 전용 — Apple Silicon 에선 Rosetta 에뮬레이션으로 동작
+services:
+  splunk:
+    image: splunk/splunk:10.6.2.5
+    platform: linux/amd64
+    container_name: splunk
+    hostname: splunk
+    restart: unless-stopped
+    ports:
+      - "8001:8000"   # Web UI (호스트 8000 은 nginx 예제가 점유)
+      - "8088:8088"   # HTTP Event Collector (HEC)
+      - "8089:8089"   # 관리 REST API
+      - "9997:9997"   # Universal Forwarder 수신
+    env_file:
+      - path: .env
+        required: false  # clean checkout 에서도 config 통과 — .env 는 start.sh 가 생성
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_PASSWORD=${SPLUNK_PASSWORD}
+      - SPLUNK_HEC_TOKEN=${SPLUNK_HEC_TOKEN}
+      - SPLUNK_HEC_SSL=false
+      - TZ=${TZ:-Asia/Seoul}
+    volumes:
+      - splunk-etc:/opt/splunk/etc
+      - splunk-var:/opt/splunk/var
+    # healthcheck 는 이미지 내장(/sbin/checkstate.sh) 사용
+    networks:
+      - splunknet
+
+# 데이터는 named volume — macOS bind mount 는 Splunk 의 chown 과 충돌
+volumes:
+  splunk-etc:
+  splunk-var:
+
+networks:
+  splunknet:
+    driver: bridge

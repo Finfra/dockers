@@ -5,7 +5,7 @@ date: 2026-06-26
 ---
 
 # Issue Management
-* Issue HWM: 21
+* Issue HWM: 22
 * 설계·해결 기록: `_doc_arch/known-issues-resolution.md` (구 Issue.md, 2024-08 8/8 해결 완료)
 * Checkpoints:
     - {git-hash} {date}
@@ -27,6 +27,11 @@ date: 2026-06-26
 # 📕 중요
 
 # 📙 일반
+
+## Issue22: Splunk Enterprise compose 폴더 추가 (등록: 2026-12-22, 출처: 사용자 요청 2026-12-22)
+* 목적: Splunk Enterprise 를 로컬에서 바로 띄워 쓸 수 있는 compose 예제 폴더가 없다
+* 상세: 공식 이미지 `splunk/splunk` 는 amd64 전용(2026-12-22 Docker Hub 실측) — Apple Silicon 에선 `platform: linux/amd64` 에뮬레이션. 호스트 8000 은 nginx 가 점유 → Web UI 는 8001
+* 구현 명세: ① `splunk/` 에 docker-compose 패턴(`docker-compose.yml`·`start.sh`·`clear.sh`·`.env.sample`·`README.md`) — 이미지 태그 고정 · ② `start.sh` 가 `.env` 없으면 관리자 비밀번호·HEC 토큰을 생성 · ③ 데이터는 named volume(`/opt/splunk/etc`·`/opt/splunk/var`) · ④ 루트 README·CLAUDE.md 카탈로그 등재 · ⑤ 검증: 재생목록 #1~#4 통과 + `./start.sh` 기동 후 Web 200·HEC 이벤트 전송·검색 확인
 
 # 📗 선택
 
